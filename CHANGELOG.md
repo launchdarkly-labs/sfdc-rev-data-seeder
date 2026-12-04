@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.4 — 2026-12-04
 
-### CPQ config lookups resolve by natural key (S75)
+### CPQ config lookups resolve by natural key; lookup population check (S75, proven live and hardened S76)
 - **The bug.** A data deployment into a sandbox whose CPQ configuration was inserted (not sandbox-copied) landed every
   `SBQQ__ProductOption__c` and `SBQQ__Dimension__c` lookup on Subscription and Quote Line empty. Those lookups were on
   Name Match by `Name`: Product Option's name is an auto-number, so nothing matched, and a Name Match miss dropped the
@@ -30,6 +30,9 @@
   note, not a failure), all reachable ones landed is OK with the out-of-scope count shown, and a reachable parent that
   did not land still fails. The table gains an "In scope" column. Lookups resolved by natural key, Name Match or
   Direct ID have no scope and keep the plain rule (migration 017).
+
+### Dependencies
+- Minor and patch updates across 7 packages (#16).
 
 ## 0.4.3 — 2026-11-07
 
